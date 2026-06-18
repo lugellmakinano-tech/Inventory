@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Section - The Palag Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../global-styles.css">
+  <link rel="stylesheet" href="order css.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="page-logo">
+      <a href="../HOME PAGE/Homepage.html">
+        <img src="../the palag group logo.png" alt="The Palag Group logo">
+      </a>
+    </div>
+    <nav class="site-nav">
+      <a href="../HOME PAGE/Homepage.html">Home</a>
+      <a href="../ABOUT US/about.html">About Us</a>
+      <a href="../PRODUCT/Product.html">Products</a>
+      <a href="../ORDER/order.html">Order Section</a>
+      <a href="../PORTFOLIO/portfolio.html">Portfolio</a>
+      <a href="../CONTACT US/contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="order-layout">
+    <section class="order-card">
+      <h2>How Ordering Works</h2>
+      <p>You can browse first. Login or sign up is only required when you submit the order.</p>
+      <ul>
+        <li>Choose a product category</li>
+        <li>Enter your full name and contact number</li>
+        <li>Track To Pay, To Ship, To Receive, Completed, Cancelled, and Return/Refund</li>
+      </ul>
+      <a href="./my-orders.html" class="my-orders-btn">View My Orders</a>
+    </section>
+
+    <section class="order-card">
+      <h2>Quick Order Form</h2>
+      <form class="order-form" id="order-form">
+        <div class="form-error" id="form-error"></div>
+        <input type="text" placeholder="Full Name (First Last)" id="customer-name" required>
+        <input type="tel" placeholder="Contact Number (09xxxxxxxxx)" id="contact-number" required>
+        <select id="product-category" required>
+          <option value="">Select a Product</option>
+          <option value="Helmet Sanitizing Vendo Machine">Helmet Sanitizing Vendo Machine</option>
+          <option value="Carwash Vendo Machine - Minute to Clean It">Carwash Vendo Machine - Minute to Clean It</option>
+          <option value="E-Loading and Bills Payment Vendo">E-Loading and Bills Payment Vendo</option>
+        </select>
+
+
+        <input type="number" placeholder="Quantity" id="quantity" required min="1">
+        <textarea placeholder="Additional request" id="request"></textarea>
+        <button type="submit">Submit Order</button>
+
+      </form>
+    </section>
+  </main>
+
+  <script src="../auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const params = new URLSearchParams(window.location.search);
+      const selectedProduct = params.get('product');
+      const productSelect = document.getElementById('product-category');
+      const currentUser = window.palagAccount.getCurrentUser();
+
+      if (selectedProduct && productSelect) {
+        productSelect.value = selectedProduct;
+      }
+
+      if (currentUser) {
+        document.getElementById('customer-name').value = currentUser.name || '';
+        document.getElementById('contact-number').value = currentUser.phone || '';
+      }
+
+      document.getElementById('order-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        if (!await requireLoginForActionAsync('Please login or sign up before submitting your order.')) {
+          return;
+        }
+
+        const customerName = document.getElementById('customer-name').value.trim();
+        const contactNumber = document.getElementById('contact-number').value.trim();
+        const product = document.getElementById('product-category').value;
+        const quantity = Number(document.getElementById('quantity').value);
+        const request = document.getElementById('request').value.trim();
+        const errorDiv = document.getElementById('form-error');
+
+
+        errorDiv.textContent = '';
+        errorDiv.style.display = 'none';
+
+        const nameParts = customerName.split(' ').filter(Boolean);
+        if (nameParts.length < 2 || nameParts[0].length < 2 || nameParts[1].length < 2) {
+          errorDiv.textContent = 'Full name must include first name and last name.';
+          errorDiv.style.display = 'block';
+          return;
+        }
+
+        if (!/^09\d{9}$/.test(contactNumber)) {
+          errorDiv.textContent = 'Contact number must start with 09 and be 11 digits.';
+          errorDiv.style.display = 'block';
+          return;
+        }
+
+        if (!product) {
+          errorDiv.textContent = 'Please select a product.';
+          errorDiv.style.display = 'block';
+          return;
+        }
+
+
+        if (quantity < 1) {
+          errorDiv.textContent = 'Quantity must be at least 1.';
+          errorDiv.style.display = 'block';
+          return;
+        }
+
+        try {
+          const response = await fetch('/EME/api/orders.php?action=create', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              customerName,
+              contactNumber,
+              product,
+              quantity,
+              request,
+            })
+          });
+
+          if (response.status === 401) {
+            window.palagAccount.logout();
+            window.location.href = `../LOGIN/login.php?tab=login&returnTo=${encodeURIComponent(window.location.href)}`;
+            return;
+          }
+
+          const result = await response.json();
+
+          if (!result.success) {
+            throw new Error(result.message || 'Order could not be submitted.');
+          }
+
+          alert(`Order ${result.order.orderId} submitted successfully. Please pay within 24 hours to avoid auto-cancellation.`);
+          window.location.href = './my-orders.html?status=To%20Pay';
+        } catch (error) {
+          errorDiv.textContent = error.message || 'Order could not be submitted.';
+          errorDiv.style.display = 'block';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

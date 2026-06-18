@@ -1,0 +1,336 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Outfit", sans-serif;
+  color: #f4fbff;
+  background: radial-gradient(circle at 80% 20%, rgba(212,175,55,0.15), transparent 40%),
+              radial-gradient(circle at 20% 80%, rgba(255,215,0,0.1), transparent 40%),
+              #000022;
+}
+
+.site-header {
+  width: min(1180px, calc(100% - 40px));
+  margin: 24px auto 0 auto;
+  margin-bottom: 42px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: rgba(5, 8, 13, 0.74);
+  border: 1px solid rgba(215, 183, 116, 0.22);
+  border-radius: 16px;
+  backdrop-filter: blur(18px);
+  position: relative;
+  z-index: 1;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.site-nav a {
+  color: #f4fbff;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+  flex: 1;
+}
+
+.site-nav a:hover {
+  background: rgba(215, 183, 116, 0.12);
+  color: #d7b774;
+}
+
+.order-layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.order-card {
+  padding: 28px;
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06)),
+    rgba(5, 8, 13, 0.56);
+  border: 1px solid rgba(215, 183, 116, 0.18);
+  backdrop-filter: blur(10px);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.order-card:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(215, 183, 116, 0.48);
+}
+
+.order-card h2 {
+  margin: 0 0 14px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.4rem;
+  color: #d7b774;
+}
+
+.order-card p {
+  margin: 0 0 18px;
+  color: #d7ebff;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+.order-card ul {
+  margin: 0;
+  padding-left: 24px;
+  color: #d7ebff;
+  line-height: 2;
+  list-style-position: outside;
+}
+
+.order-card li {
+  margin-bottom: 8px;
+  transition: color 0.2s ease;
+}
+
+.order-card li:hover {
+  color: #d7b774;
+}
+
+.order-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.order-form input,
+.order-form textarea,
+.order-form select {
+  width: 100%;
+  padding: 15px 16px;
+  border: 1px solid rgba(215, 183, 116, 0.2);
+  border-radius: 12px;
+  background: rgba(6, 18, 49, 0.32);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.95rem;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.order-form input::placeholder,
+.order-form textarea::placeholder {
+  color: #d4e9ff;
+}
+
+.order-form input:focus,
+.order-form textarea:focus,
+.order-form select:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(149, 231, 255, 0.4);
+}
+
+.order-form select option {
+  color: #0b1c42;
+}
+
+.order-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.order-form button {
+  border: none;
+  border-radius: 12px;
+  padding: 14px 24px;
+  background: #d7b774;
+  color: #0b0f17;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+  font-size: 0.95rem;
+}
+
+.order-form button:hover {
+  box-shadow: 0 10px 24px rgba(2, 11, 34, 0.28);
+}
+
+.form-error {
+  padding: 14px 16px;
+  background: rgba(244, 67, 54, 0.15);
+  border: 1px solid rgba(244, 67, 54, 0.5);
+  border-radius: 12px;
+  color: #ff6b6b;
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: none;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* User Section Styling */
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.user-name {
+  color: #d7b774;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.my-orders-btn {
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #d7b774;
+  background: rgba(215, 183, 116, 0.12);
+  border: 1px solid rgba(215, 183, 116, 0.3);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.my-orders-btn:hover {
+  background: rgba(215, 183, 116, 0.18);
+  border-color: rgba(215, 183, 116, 0.5);
+}
+
+.logout-btn {
+  padding: 10px 16px;
+  border: 1px solid rgba(215, 183, 116, 0.3);
+  background: rgba(215, 183, 116, 0.12);
+  color: #d7b774;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+  font-family: "Outfit", sans-serif;
+}
+
+.logout-btn:hover {
+  background: rgba(215, 183, 116, 0.18);
+  border-color: rgba(215, 183, 116, 0.5);
+}
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+  .site-header {
+    margin: 16px auto 0;
+    padding: 14px 18px;
+    margin-bottom: 30px;
+  }
+
+  .site-nav {
+    gap: 8px;
+  }
+
+  .site-nav a {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+
+  .order-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 0 20px 40px;
+  }
+
+  .order-card {
+    padding: 24px;
+  }
+
+  .order-card h2 {
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+  }
+
+  .order-card p {
+    font-size: 0.9rem;
+  }
+
+  .order-card ul {
+    padding-left: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-nav a {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+
+  .order-layout {
+    padding: 0 16px 30px;
+    gap: 16px;
+  }
+
+  .order-card {
+    padding: 18px;
+  }
+
+  .order-card h2 {
+    font-size: 1.1rem;
+  }
+
+  .order-card p {
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+  }
+
+  .order-card ul {
+    padding-left: 18px;
+    line-height: 1.7;
+  }
+
+  .order-card li {
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+  }
+
+  .order-form input,
+  .order-form textarea {
+    padding: 12px 14px;
+    font-size: 0.9rem;
+  }
+
+  .order-form button {
+    padding: 12px 20px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .order-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .order-layout {
+    grid-template-columns: 1fr;
+  }
+}

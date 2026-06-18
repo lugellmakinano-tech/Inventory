@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Palag Group Inc.</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold:          hsl(43, 74%, 49%);
+  --gold-light:    hsl(43, 80%, 65%);
+  --deep-dark:     hsl(220, 25%, 4%);
+  --card-bg:       hsl(220, 18%, 8%);
+  --input-bg:      hsl(220, 20%, 11%);
+  --input-border:  hsl(220, 15%, 20%);
+  --text:          hsl(40, 30%, 92%);
+  --muted:         hsl(220, 10%, 55%);
+  --gradient-gold: linear-gradient(135deg, hsl(43,74%,49%), hsl(43,80%,65%));
+  --shadow-gold:   0 4px 30px hsl(43 74% 49% / 0.35);
+  --shadow-card:   0 20px 60px hsl(0 0% 0% / 0.5);
+  --glow-gold:     0 0 40px hsl(43 74% 49% / 0.2);
+}
+
+body {
+  background: var(--deep-dark);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+/* ── Page wrapper ── */
+.page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ── SVG wave background ── */
+.waves-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Wave scroll animations */
+.wave { animation: wave-scroll linear infinite; }
+.w1 { animation-duration: 22s; }
+.w2 { animation-duration: 28s; }
+.w3 { animation-duration: 18s; }
+.w4 { animation-duration: 35s; }
+.w5 { animation-duration: 25s; }
+.w6 { animation-duration: 20s; }
+.w7 { animation-duration: 40s; }
+.w8 { animation-duration: 30s; }
+.w9 { animation-duration: 16s; }
+
+@keyframes wave-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-1440px); }
+}
+
+/* ── Layout ── */
+.container {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  width: 100%;
+  max-width: 960px;
+  padding: 2rem 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ── Left Panel ── */
+.left-panel {
+  flex: 1;
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Logo */
+.logo-wrap { margin-bottom: 1.5rem; }
+.logo-ring {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, hsl(43,74%,49%), hsl(43,60%,35%), hsl(43,74%,49%));
+  padding: 3px;
+  box-shadow: 0 0 20px hsl(43 74% 49% / 0.5);
+  animation: shimmer 3s ease-in-out infinite;
+}
+.logo-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, hsl(220,50%,25%), hsl(220,60%,10%));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logo-svg { width: 80px; height: 80px; }
+
+@keyframes shimmer {
+  0%,100% { opacity: 0.7; }
+  50%      { opacity: 1; }
+}
+
+/* Company name */
+.the-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.brand-name {
+  font-size: 3.5rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  font-family: Georgia, serif;
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+.brand-sub {
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  font-family: Georgia, serif;
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+}
+.tagline {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Features */
+.features {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  width: 100%;
+  max-width: 360px;
+}
+.feature-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.feature-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: hsl(220,18%,12%);
+  border: 1px solid hsl(43 74% 49% / 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+.feature-icon svg {
+  width: 18px;
+  height: 18px;
+  color: var(--gold);
+  stroke: var(--gold);
+}
+.feature-title {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+.feature-sub {
+  font-size: 0.6rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* ── Login Card ── */
+.card {
+  width: 100%;
+  max-width: 360px;
+  background: var(--card-bg);
+  border: 1px solid hsl(43 74% 49% / 0.4);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: var(--shadow-card), var(--glow-gold);
+}
+.card-title {
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 4px;
+}
+.card-subtitle {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+/* Login As */
+.login-as-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.login-as-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+.login-as-select {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--text);
+  font-size: 0.85rem;
+  padding: 5px 10px;
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Fields */
+.field { margin-bottom: 1rem; }
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+}
+.input-icon {
+  width: 16px;
+  height: 16px;
+  stroke: var(--muted);
+  flex-shrink: 0;
+}
+.input-wrap input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+.input-wrap input::placeholder { color: var(--muted); }
+
+/* Remember + Forgot */
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+.remember input[type="checkbox"] { accent-color: var(--gold); cursor: pointer; }
+.forgot {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--gold);
+  text-decoration: none;
+}
+.forgot:hover { opacity: 0.8; }
+
+/* Login button */
+.btn-login {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(135deg, hsl(43,74%,49%), hsl(43,80%,60%));
+  color: hsl(220,25%,8%);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: var(--shadow-gold);
+  transition: opacity 0.2s, transform 0.1s;
+}
+.btn-login:hover  { opacity: 0.9; }
+.btn-login:active { transform: scale(0.98); }
+
+/* Help text */
+.help-text {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 1.25rem;
+}
+.gold-link {
+  color: var(--gold);
+  font-weight: 500;
+  text-decoration: none;
+}
+.gold-link:hover { opacity: 0.8; }
+
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Water Wave SVG Background -->
+    <svg class="waves-bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="wg0" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%"   stop-color="hsl(43,90%,60%)" stop-opacity="0"/>
+          <stop offset="20%"  stop-color="hsl(43,90%,60%)" stop-opacity="0.55"/>
+          <stop offset="50%"  stop-color="hsl(43,85%,55%)" stop-opacity="0.7"/>
+          <stop offset="80%"  stop-color="hsl(43,90%,60%)" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="hsl(43,90%,60%)" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="wg1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%"   stop-color="hsl(43,90%,60%)" stop-opacity="0"/>
+          <stop offset="20%"  stop-color="hsl(43,90%,60%)" stop-opacity="0.4"/>
+          <stop offset="50%"  stop-color="hsl(43,85%,55%)" stop-opacity="0.52"/>
+          <stop offset="80%"  stop-color="hsl(43,90%,60%)" stop-opacity="0.4"/>
+          <stop offset="100%" stop-color="hsl(43,90%,60%)" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="wg2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%"   stop-color="hsl(43,90%,60%)" stop-opacity="0"/>
+          <stop offset="20%"  stop-color="hsl(43,90%,60%)" stop-opacity="0.3"/>
+          <stop offset="50%"  stop-color="hsl(43,85%,55%)" stop-opacity="0.39"/>
+          <stop offset="80%"  stop-color="hsl(43,90%,60%)" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="hsl(43,90%,60%)" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="wg3" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%"   stop-color="hsl(43,90%,60%)" stop-opacity="0"/>
+          <stop offset="20%"  stop-color="hsl(43,90%,60%)" stop-opacity="0.45"/>
+          <stop offset="50%"  stop-color="hsl(43,85%,55%)" stop-opacity="0.585"/>
+          <stop offset="80%"  stop-color="hsl(43,90%,60%)" stop-opacity="0.45"/>
+          <stop offset="100%" stop-color="hsl(43,90%,60%)" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="wg4" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%"   stop-color="hsl(43,90%,60%)" stop-opacity="0"/>
+          <stop offset="20%"  stop-color="hsl(43,90%,60%)" stop-opacity="0.6"/>
+          <stop offset="50%"  stop-color="hsl(43,85%,55%)" stop-opacity="0.78"/>
+          <stop offset="80%"  stop-color="hsl(43,90%,60%)" stop-opacity="0.6"/>
+          <stop offset="100%" stop-color="hsl(43,90%,60%)" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Wave lines at different vertical positions -->
+      <path class="wave w1" fill="none" stroke="url(#wg0)" stroke-width="1.8"
+        d="M0,72 C180,36 180,36 360,72 C540,108 540,108 720,72 C900,36 900,36 1080,72 C1260,108 1260,108 1440,72
+           C1620,36 1620,36 1800,72 C1980,108 1980,108 2160,72 C2340,36 2340,36 2520,72 C2700,108 2700,108 2880,72"/>
+      <path class="wave w2" fill="none" stroke="url(#wg1)" stroke-width="1"
+        d="M0,144 C200,100 200,100 400,144 C600,188 600,188 800,144 C1000,100 1000,100 1200,144 C1400,188 1400,188 1600,144
+           C1800,100 1800,100 2000,144 C2200,188 2200,188 2400,144 C2600,100 2600,100 2800,144 C3000,188 3000,188 3200,144"/>
+      <path class="wave w3" fill="none" stroke="url(#wg2)" stroke-width="1"
+        d="M0,225 C160,197 160,197 320,225 C480,253 480,253 640,225 C800,197 800,197 960,225 C1120,253 1120,253 1280,225
+           C1440,197 1440,197 1600,225 C1760,253 1760,253 1920,225 C2080,197 2080,197 2240,225 C2400,253 2400,253 2560,225"/>
+      <path class="wave w4" fill="none" stroke="url(#wg3)" stroke-width="1.8"
+        d="M0,432 C260,406 260,406 520,432 C780,458 780,458 1040,432 C1300,406 1300,406 1560,432 C1820,458 1820,458 2080,432
+           C2340,406 2340,406 2600,432 C2860,458 2860,458 3120,432"/>
+      <path class="wave w5" fill="none" stroke="url(#wg1)" stroke-width="1"
+        d="M0,522 C220,496 220,496 440,522 C660,548 660,548 880,522 C1100,496 1100,496 1320,522 C1540,548 1540,548 1760,522
+           C1980,496 1980,496 2200,522 C2420,548 2420,548 2640,522"/>
+      <path class="wave w6" fill="none" stroke="url(#wg2)" stroke-width="1"
+        d="M0,612 C180,578 180,578 360,612 C540,646 540,646 720,612 C900,578 900,578 1080,612 C1260,646 1260,646 1440,612
+           C1620,578 1620,578 1800,612 C1980,646 1980,646 2160,612"/>
+      <path class="wave w7" fill="none" stroke="url(#wg3)" stroke-width="1"
+        d="M0,702 C240,674 240,674 480,702 C720,730 720,730 960,702 C1200,674 1200,674 1440,702 C1680,730 1680,730 1920,702
+           C2160,674 2160,674 2400,702"/>
+      <path class="wave w8" fill="none" stroke="url(#wg1)" stroke-width="1.8"
+        d="M0,792 C200,766 200,766 400,792 C600,818 600,818 800,792 C1000,766 1000,766 1200,792 C1400,818 1400,818 1600,792
+           C1800,766 1800,766 2000,792"/>
+      <path class="wave w9" fill="none" stroke="url(#wg4)" stroke-width="1"
+        d="M0,864 C160,850 160,850 320,864 C480,878 480,878 640,864 C800,850 800,850 960,864 C1120,878 1120,878 1280,864
+           C1440,850 1440,850 1600,864 C1760,878 1760,878 1920,864"/>
+    </svg>
+
+    <!-- Main content -->
+    <div class="container">
+
+      <!-- Left Panel -->
+      <div class="left-panel">
+
+        <!-- Logo -->
+        <div class="logo-wrap">
+          <div class="logo-ring">
+            <div class="logo-inner">
+              <svg viewBox="0 0 80 80" class="logo-svg" fill="none">
+                <defs>
+                  <radialGradient id="bodyGrad" cx="45%" cy="40%" r="55%">
+                    <stop offset="0%"   stop-color="hsl(210,100%,70%)"/>
+                    <stop offset="60%"  stop-color="hsl(220,90%,45%)"/>
+                    <stop offset="100%" stop-color="hsl(230,80%,25%)"/>
+                  </radialGradient>
+                  <radialGradient id="faceGrad" cx="50%" cy="45%" r="50%">
+                    <stop offset="0%"   stop-color="hsl(200,100%,75%)"/>
+                    <stop offset="100%" stop-color="hsl(215,90%,40%)"/>
+                  </radialGradient>
+                </defs>
+                <path d="M40 8 C28 8,18 16,16 28 C14 36,18 44,24 50 C28 54,32 58,34 64 L40 70 L46 64 C48 58,52 54,56 50 C62 44,66 36,64 28 C62 16,52 8,40 8Z" fill="url(#bodyGrad)"/>
+                <path d="M22 20 L16 8 L28 18Z" fill="url(#bodyGrad)"/>
+                <path d="M58 20 L64 8 L52 18Z" fill="url(#bodyGrad)"/>
+                <path d="M23 19 L18 10 L27 18Z" fill="hsl(200,100%,75%)" opacity="0.5"/>
+                <path d="M57 19 L62 10 L53 18Z" fill="hsl(200,100%,75%)" opacity="0.5"/>
+                <ellipse cx="40" cy="46" rx="10" ry="7" fill="url(#faceGrad)"/>
+                <ellipse cx="40" cy="42" rx="4"  ry="2.5" fill="hsl(215,80%,20%)"/>
+                <ellipse cx="30" cy="32" rx="4.5" ry="4" fill="hsl(200,100%,85%)"/>
+                <ellipse cx="50" cy="32" rx="4.5" ry="4" fill="hsl(200,100%,85%)"/>
+                <ellipse cx="30" cy="32" rx="2.5" ry="2.5" fill="hsl(215,80%,15%)"/>
+                <ellipse cx="50" cy="32" rx="2.5" ry="2.5" fill="hsl(215,80%,15%)"/>
+                <ellipse cx="31" cy="31" rx="1" ry="1" fill="white" opacity="0.8"/>
+                <ellipse cx="51" cy="31" rx="1" ry="1" fill="white" opacity="0.8"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Company Name -->
+        <p class="the-label">THE</p>
+        <h1 class="brand-name">PALAG</h1>
+        <h2 class="brand-sub">GROUP INC.</h2>
+        <p class="tagline">Smart Solutions for<br>Modern Business</p>
+
+        <!-- Feature icons -->
+        <div class="features">
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <span class="feature-title">Secure</span>
+            <span class="feature-sub">Top-notch protection</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <span class="feature-title">Reliable</span>
+            <span class="feature-sub">Always up and running</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <span class="feature-title">Efficient</span>
+            <span class="feature-sub">Streamlined processes</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            </div>
+            <span class="feature-title">Support</span>
+            <span class="feature-sub">We're here for you</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel — Login Card -->
+      <div class="card">
+        <h2 class="card-title">Welcome Back</h2>
+        <p class="card-subtitle">Please sign in to continue.</p>
+
+        <!-- Login As -->
+        <div class="login-as-row">
+          <span class="login-as-label">Login As</span>
+          <select class="login-as-select">
+            <option>Admin</option>
+            <option>Staff</option>
+            <option>Manager</option>
+          </select>
+        </div>
+
+        <!-- Username -->
+        <div class="field">
+          <label>Username</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input type="text" placeholder="Enter your username" />
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="field">
+          <label>Password</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" placeholder="Enter your password" />
+          </div>
+        </div>
+
+        <!-- Remember + Forgot -->
+        <div class="row-between">
+          <label class="remember">
+            <input type="checkbox" /> Remember me
+          </label>
+          <a href="#" class="forgot">Forgot password?</a>
+        </div>
+
+        <!-- Submit -->
+        <button class="btn-login">Log In</button>
+
+        <!-- Help -->
+        <p class="help-text">Need help? Contact the <a href="#" class="gold-link">administrator</a>.</p>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

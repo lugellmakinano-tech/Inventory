@@ -1,0 +1,408 @@
+:root {
+  --bg-dark: #05080d;
+  --bg-mid: #0b1420;
+  --bg-light: #142338;
+  --text-main: #f7fbff;
+  --text-soft: #c9d3df;
+  --accent: #4fb6ff;
+  --gold: #d7b774;
+  --line: rgba(215, 183, 116, 0.22);
+  --brand-navy: var(--bg-dark);
+  --brand-blue: var(--gold);
+  --brand-cyan: var(--accent);
+  --brand-sky: #86cdfd;
+  --brand-ink: var(--text-main);
+  --brand-muted: var(--text-soft);
+  --surface: var(--bg-dark);
+  --surface-soft: rgba(11, 20, 32, 0.72);
+  --surface-alt: rgba(20, 35, 56, 0.72);
+  --line-soft: rgba(215, 183, 116, 0.2);
+  --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.32);
+  --success: #57c49d;
+  --warning: #f4b84e;
+  --danger: #e9726d;
+  --info: var(--accent);
+  --login-navy: var(--bg-dark);
+  --login-blue: var(--gold);
+  --login-cyan: var(--accent);
+  --login-sky: #86cdfd;
+  --login-text: var(--text-main);
+  --login-muted: var(--text-soft);
+  --login-border: rgba(215, 183, 116, 0.2);
+  --login-shadow: 0 24px 52px rgba(2, 11, 34, 0.3);
+  --gold-light: #e1c582;
+  --deep-dark: var(--bg-dark);
+  --card-bg: rgba(5, 8, 13, 0.78);
+  --input-bg: rgba(11, 20, 32, 0.72);
+  --input-border: rgba(215, 183, 116, 0.2);
+  --text: var(--text-main);
+  --muted: var(--text-soft);
+  --gradient-gold: linear-gradient(135deg, var(--gold), #e1c582);
+  --shadow-gold: 0 14px 28px rgba(215, 183, 116, 0.16);
+  --shadow-card: 0 22px 54px rgba(2, 11, 34, 0.32);
+  --glow-gold: 0 0 40px rgba(215, 183, 116, 0.12);
+}
+
+body.system-body,
+.login-body {
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 80% 20%, rgba(215, 183, 116, 0.07), transparent 38%),
+    radial-gradient(circle at 20% 80%, rgba(79, 182, 255, 0.05), transparent 36%),
+    #0a0a0a;
+}
+
+.sidebar-panel {
+  background:
+    linear-gradient(180deg, rgba(5, 8, 13, 0.98), rgba(11, 20, 32, 0.98)),
+    linear-gradient(135deg, rgba(215, 183, 116, 0.1), transparent 55%);
+  border-right: 1px solid rgba(215, 183, 116, 0.18);
+}
+
+.sidebar-link {
+  border-color: rgba(215, 183, 116, 0.12);
+  background: rgba(11, 20, 32, 0.58);
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+  background: rgba(215, 183, 116, 0.12);
+  border-color: rgba(215, 183, 116, 0.28);
+}
+
+.page-title h1,
+.page-title h2,
+.page-title p,
+.page-chip,
+.section-heading,
+.metric-value,
+.stat-value,
+.audit-date,
+.order-name,
+.modal-header h3,
+.status-text {
+  color: var(--gold) !important;
+}
+
+.page-title p,
+.card-title-row p,
+.section-subtitle,
+.order-id,
+.detail-label,
+.audit-meta,
+.bar-value,
+.text-secondary {
+  color: var(--text-soft) !important;
+}
+
+.surface-card,
+.card,
+.order-card,
+.modal,
+.login-card {
+  border: 1px solid rgba(215, 183, 116, 0.16);
+  background:
+    linear-gradient(145deg, rgba(20, 35, 56, 0.72), rgba(5, 8, 13, 0.92)),
+    rgba(5, 8, 13, 0.92);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+  color: var(--text-main);
+}
+
+.hero-card {
+  border-color: rgba(215, 183, 116, 0.16);
+  background:
+    linear-gradient(135deg, rgba(5, 8, 13, 0.98), rgba(11, 20, 32, 0.96));
+}
+
+.page-chip,
+.metric-tile,
+.metric-card,
+.detail-box,
+.order-notes,
+.empty-state,
+.status-btn {
+  border-color: rgba(215, 183, 116, 0.16);
+  background: rgba(11, 20, 32, 0.68);
+}
+
+.stat-card::before,
+.hero-card::after {
+  background: rgba(215, 183, 116, 0.12);
+}
+
+.stat-label,
+.metric-label,
+.login-tag {
+  color: var(--gold) !important;
+}
+
+.form-control,
+.form-select,
+.login-card .form-control {
+  border-color: rgba(215, 183, 116, 0.2);
+  background: rgba(11, 20, 32, 0.78);
+  color: var(--text-main);
+}
+
+.form-control:focus,
+.form-select:focus,
+.login-card .form-control:focus {
+  border-color: rgba(215, 183, 116, 0.52);
+  box-shadow: 0 0 0 0.25rem rgba(215, 183, 116, 0.12);
+  background: rgba(20, 35, 56, 0.88);
+}
+
+.table-shell thead th,
+.table-shell tbody td,
+.order-header,
+.modal-header,
+.modal-footer {
+  border-color: rgba(215, 183, 116, 0.12);
+}
+
+.btn-brand,
+.btn-login,
+.btn-primary,
+.btn-light {
+  border-color: rgba(215, 183, 116, 0.34);
+  color: var(--gold);
+  background: rgba(215, 183, 116, 0.12);
+  box-shadow: none;
+}
+
+.btn-brand:hover,
+.btn-brand:focus,
+.btn-login:hover,
+.btn-login:focus,
+.btn-primary:hover,
+.btn-light:hover,
+.btn-light:focus {
+  color: var(--gold);
+  background: rgba(215, 183, 116, 0.18);
+  border-color: rgba(215, 183, 116, 0.46);
+}
+
+.btn-soft-brand,
+.btn-secondary {
+  border-color: rgba(215, 183, 116, 0.18);
+  color: var(--gold);
+  background: rgba(215, 183, 116, 0.08);
+}
+
+.btn-soft-brand:hover,
+.btn-soft-brand:focus,
+.btn-secondary:hover {
+  border-color: rgba(215, 183, 116, 0.28);
+  color: var(--gold);
+  background: rgba(215, 183, 116, 0.14);
+}
+
+.btn-soft-warning {
+  border-color: rgba(244, 184, 78, 0.22);
+  color: var(--warning);
+  background: rgba(244, 184, 78, 0.08);
+}
+
+.btn-soft-warning:hover,
+.btn-soft-warning:focus {
+  color: var(--warning);
+  background: rgba(244, 184, 78, 0.14);
+  border-color: rgba(244, 184, 78, 0.34);
+}
+
+.btn-soft-success {
+  border-color: rgba(87, 196, 157, 0.22);
+  color: var(--success);
+  background: rgba(87, 196, 157, 0.08);
+}
+
+.btn-soft-success:hover,
+.btn-soft-success:focus {
+  color: var(--success);
+  background: rgba(87, 196, 157, 0.14);
+  border-color: rgba(87, 196, 157, 0.34);
+}
+
+.btn-soft-danger {
+  border-color: rgba(233, 114, 109, 0.22);
+  color: var(--danger);
+  background: rgba(233, 114, 109, 0.08);
+}
+
+.btn-soft-danger:hover,
+.btn-soft-danger:focus {
+  color: var(--danger);
+  background: rgba(233, 114, 109, 0.14);
+  border-color: rgba(233, 114, 109, 0.34);
+}
+
+.icon-token.blue,
+.bar-fill {
+  background: linear-gradient(90deg, var(--gold), var(--accent));
+}
+
+.icon-token.cyan {
+  background: linear-gradient(135deg, var(--accent), #86cdfd);
+}
+
+.bar-track {
+  background: rgba(11, 20, 32, 0.9);
+}
+
+.audit-entry {
+  border-color: var(--line-soft);
+  border-left-color: var(--gold);
+  background: rgba(5, 8, 13, 0.72);
+  box-shadow: 0 10px 24px rgba(2, 11, 34, 0.2);
+}
+
+.order-card:hover {
+  border-color: rgba(215, 183, 116, 0.38);
+  box-shadow: 0 12px 28px rgba(215, 183, 116, 0.12);
+}
+
+.order-notes {
+  border-left-color: var(--gold);
+}
+
+.modal-overlay.active {
+  background: rgba(0, 0, 0, 0.68);
+}
+
+.accent-line {
+  background: linear-gradient(90deg, rgba(215, 183, 116, 0.7), rgba(79, 182, 255, 0.45));
+  box-shadow: none;
+}
+
+.archive-drawer {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: min(760px, calc(100% - 2rem));
+  max-height: min(82vh, 720px);
+  background: rgba(5, 8, 13, 0.96);
+  border: 1px solid rgba(215, 183, 116, 0.18);
+  border-radius: 0.9rem;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.48);
+  transform: translate(-50%, -46%) scale(0.96);
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 1050;
+  overflow-y: auto;
+  pointer-events: none;
+}
+
+.archive-drawer.active {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.archive-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.68);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 1040;
+  pointer-events: none;
+}
+
+.archive-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.archive-drawer-header,
+.archive-drawer-actions,
+.archive-drawer-footer {
+  padding: 1.2rem;
+  border-bottom: 1px solid rgba(215, 183, 116, 0.14);
+}
+
+.archive-drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.archive-drawer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  background: rgba(215, 183, 116, 0.08);
+}
+
+.archive-drawer-list {
+  padding: 1rem;
+}
+
+.archive-drawer-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.archive-drawer-table th,
+.archive-drawer-table td {
+  padding: 1.25rem 1.05rem;
+  border-bottom: 1px solid rgba(215, 183, 116, 0.12);
+  vertical-align: middle;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+.archive-drawer-table th {
+  text-align: left;
+  font-weight: 600;
+}
+
+.archive-empty-state {
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-soft);
+}
+
+.archive-drawer-close {
+  border: none;
+  background: transparent;
+  color: var(--gold);
+  cursor: pointer;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+#currentRole {
+  display: none;
+}
+
+body.system-body .surface-card,
+body.system-body .card,
+body.system-body .metric-tile,
+body.system-body .metric-card,
+body.system-body .audit-entry,
+body.system-body .order-card,
+body.system-body .modal,
+body.system-body .detail-box,
+body.system-body .empty-state,
+body.system-body .status-btn,
+body.system-body .table-warning,
+body.system-body .table-danger,
+body.system-body .table-info,
+.login-card,
+.login-overview {
+  background-image: none !important;
+}
+
+body.system-body .form-control,
+body.system-body .form-select,
+.login-card .form-control {
+  background-color: rgba(5, 8, 13, 0.92) !important;
+  background-image: none !important;
+}
+
+body.system-body .hero-card {
+  background-color: rgba(5, 8, 13, 0.96) !important;
+  background-image: none !important;
+}

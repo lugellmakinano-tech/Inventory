@@ -1,0 +1,280 @@
+/* Keep styling consistent with Monitoring.php dashboard */
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:"Outfit", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(212,175,55,0.12), transparent 25%),
+        radial-gradient(circle at bottom right, rgba(0,153,255,0.08), transparent 25%),
+        #05070d;
+      color:white;
+      min-height:100vh;
+      display:flex;
+    }
+
+    /* dashboard-like text/icon accent */
+    :root{
+      --gold:#D4AF37;
+      --text:#eaeaea;
+      --muted:#999;
+      --panel:rgba(10,15,25,0.95);
+    }
+
+    /* =========================
+       SIDEBAR
+    ========================= */
+
+    .sidebar{
+      width:280px;
+      background:rgba(7,10,18,0.95);
+      border-right:1px solid rgba(255,255,255,0.05);
+      padding:30px 20px;
+      position:fixed;
+      top:0;
+      left:0;
+      bottom:0;
+      overflow-y:auto;
+    }
+
+    .logo{
+      font-size:1.5rem;
+      font-weight:700;
+      margin-bottom:40px;
+      color:#D4AF37;
+    }
+
+    .nav-title{
+      color:#777;
+      font-size:.85rem;
+      letter-spacing:2px;
+      margin-bottom:20px;
+    }
+
+    .nav-menu{
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+    }
+
+    .nav-item{
+      background:rgba(255,255,255,0.02);
+      border:1px solid rgba(255,255,255,0.04);
+      border-radius:20px;
+      padding:18px;
+      transition:.3s ease;
+      cursor:pointer;
+    }
+
+.nav-item:hover{
+      transform:translateY(-2px);
+      border-color:rgba(212,175,55,0.3);
+      background:rgba(212,175,55,0.05);
+      color:#D4AF37;
+    }
+
+    .nav-item h3{
+      font-size:1rem;
+      margin-bottom:8px;
+      color:#fff;
+    }
+
+    .nav-item p{
+      color:#999;
+      font-size:.88rem;
+      line-height:1.5;
+    }
+
+    .nav-item a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    .nav-item a:link,
+    .nav-item a:visited,
+    .nav-item a:hover,
+    .nav-item a:active{
+      color:inherit;
+    }
+
+.active{
+      transform:translateY(-2px);
+      border-color:rgba(212,175,55,0.3);
+      background:rgba(212,175,55,0.05);
+    }
+
+    /* =========================
+       MAIN CONTENT
+    ========================= */
+
+    .main{
+      margin-left:280px;
+      width:calc(100% - 280px);
+      padding:35px;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:1200px;
+      padding:0;
+    }
+
+    @media(max-width:800px){
+      .sidebar{ display:none; }
+      .main{ margin-left:0; width:100%; }
+    }
+
+    /* Prevent any “link blue/red” bleed inside this page */
+    .inventory-logs a,
+    .inventory-logs a:link,
+    .inventory-logs a:visited,
+    .inventory-logs a:hover,
+    .inventory-logs a:active{
+      color:inherit !important;
+      text-decoration:none;
+    }
+
+    .inventory-logs .table tbody td{
+      color:#eaeaea;
+    }
+
+    .inventory-logs .table tbody tr:hover td{
+      background:rgba(212,175,55,0.05);
+      color:#eaeaea !important;
+    }
+
+    /* Prevent hover from affecting text color for the delta cell */
+    .inventory-logs .table tbody tr:hover td[style]{
+      color:inherit !important;
+    }
+
+    /* Ensure JS inline styles (delta cell) don't cause unexpected purple/violet text */
+    .inventory-logs .table tbody td[style]{
+      color:inherit !important;
+    }
+
+
+
+    .box-title{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:18px;
+    }
+
+    .input{
+      background:rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.06);
+      color:white;
+      border-radius:14px;
+      padding:12px 14px;
+      outline:none;
+    }
+    .input::placeholder{ color:#777; }
+
+    .btn{
+      background:rgba(212,175,55,0.10);
+      border:1px solid rgba(212,175,55,0.25);
+      color:#D4AF37;
+      border-radius:14px;
+      padding:12px 14px;
+      cursor:pointer;
+      transition:.2s ease;
+    }
+    .btn:hover{ transform:translateY(-1px); background:rgba(212,175,55,0.16); }
+
+    .inventory-table.box{
+      padding:0; 
+      overflow:hidden;
+    }
+
+    .table{
+      width:100%;
+      border-collapse:collapse;
+    }
+
+.inventory-logs .table thead th{
+      text-align:left;
+      padding:14px 16px;
+      background:rgba(255,255,255,0.02);
+      color:var(--gold);
+      border-bottom:1px solid rgba(255,255,255,0.06);
+      font-weight:600;
+      font-size:.92rem;
+    }
+    .inventory-logs .table tbody td{
+      padding:14px 16px;
+      border-bottom:1px solid rgba(255,255,255,0.04);
+      color:#ffffff;
+      font-size:.9rem;
+    }
+    .inventory-logs .table tbody tr:hover td{
+      background:rgba(212,175,55,0.05);
+    }
+
+    .box{
+      background:
+        linear-gradient(145deg, rgba(10,15,25,0.95), rgba(5,8,15,0.95));
+      border:1px solid rgba(212,175,55,0.12);
+      border-radius:24px;
+      padding:25px;
+    }
+
+    .filters{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+
+    .top-actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    .back-link{
+      text-decoration:none;
+    }
+
+    /* Sidebar footer (Logged In As / Log Out) */
+    .sidebar-footer{
+      margin-top:22px;
+      padding-top:16px;
+      border-top:1px solid rgba(255,255,255,0.06);
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    .sidebar-footer-label{
+      color:#777;
+      font-size:.85rem;
+      letter-spacing:1px;
+    }
+
+    .sidebar-footer-role{
+      color:#fff;
+      font-size:1rem;
+      font-weight:600;
+    }
+
+    .sidebar-logout{
+      margin-top:6px;
+      width:fit-content;
+      background:rgba(255,255,255,0.02);
+      border:1px solid rgba(212,175,55,0.25);
+      color:#D4AF37;
+      border-radius:16px;
+      padding:10px 14px;
+      font-weight:600;
+      transition:.2s ease;
+    }
+
+    .sidebar-logout:hover{
+      transform:translateY(-1px);
+      background:rgba(212,175,55,0.10);
+    }
